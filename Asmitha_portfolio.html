@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal portfolio of Asmitha More, a thoughtful front-end developer."
+    />
+    <title>Asmitha More | Personal Portfolio</title>
+    <style>
+      :root {
+        --ink: #17252d;
+        --muted: #5f7077;
+        --paper: #f7f5ef;
+        --white: #fffdf8;
+        --teal: #167d78;
+        --teal-dark: #105c5a;
+        --coral: #e8755f;
+        --line: #dce3de;
+        --shadow: 0 18px 45px rgba(23, 37, 45, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      nav,
+      .eyebrow,
+      .tag,
+      .button,
+      footer {
+        font-family: "Trebuchet MS", Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-header {
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 253, 248, 0.88);
+      }
+
+      .header-inner,
+      main,
+      .site-footer {
+        width: min(1080px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .header-inner {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        min-height: 76px;
+      }
+
+      .brand {
+        color: var(--teal-dark);
+        font-size: 1.05rem;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 26px;
+        list-style: none;
+      }
+
+      nav a {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      nav a:hover,
+      nav a:focus {
+        color: var(--coral);
+      }
+
+      .hero {
+        align-items: center;
+        display: grid;
+        gap: clamp(35px, 7vw, 90px);
+        grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr);
+        min-height: 510px;
+        padding: 80px 0;
+      }
+
+      .eyebrow {
+        color: var(--coral);
+        font-size: 0.78rem;
+        font-weight: bold;
+        letter-spacing: 0.15em;
+        margin-bottom: 18px;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        color: var(--teal-dark);
+        font-size: clamp(2.7rem, 6vw, 5.3rem);
+        letter-spacing: -0.04em;
+        line-height: 0.98;
+        max-width: 650px;
+      }
+
+      .intro {
+        color: var(--muted);
+        font-size: 1.15rem;
+        margin: 28px 0;
+        max-width: 570px;
+      }
+
+      .button {
+        background: var(--teal);
+        border-radius: 3px;
+        color: white;
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: bold;
+        letter-spacing: 0.04em;
+        padding: 13px 20px;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .button:hover,
+      .button:focus {
+        background: var(--teal-dark);
+      }
+
+      .portrait-wrap {
+        justify-self: center;
+        position: relative;
+      }
+
+      .portrait-wrap::after {
+        border: 2px solid var(--coral);
+        border-radius: 50%;
+        content: "";
+        height: 100%;
+        left: 16px;
+        position: absolute;
+        top: 16px;
+        width: 100%;
+        z-index: -1;
+      }
+
+      .portrait {
+        border: 10px solid var(--white);
+        border-radius: 50%;
+        box-shadow: var(--shadow);
+        display: block;
+        height: 280px;
+        object-fit: cover;
+        width: 280px;
+      }
+
+      .content-grid {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px 0 90px;
+      }
+
+      .panel {
+        background: var(--white);
+        border-top: 4px solid var(--teal);
+        box-shadow: var(--shadow);
+        padding: 32px;
+      }
+
+      .panel h2 {
+        color: var(--teal-dark);
+        font-size: 1.55rem;
+        margin-bottom: 18px;
+      }
+
+      .panel p,
+      .panel li {
+        color: var(--muted);
+      }
+
+      .panel ul {
+        list-style: none;
+      }
+
+      .panel li {
+        border-bottom: 1px solid var(--line);
+        padding: 9px 0;
+      }
+
+      .panel li:last-child {
+        border-bottom: 0;
+      }
+
+      .education-item strong {
+        color: var(--ink);
+        display: block;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        font-size: 0.95rem;
+      }
+
+      .education-item span {
+        color: var(--coral);
+        font-size: 0.9rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .tag {
+        background: #e4f0ed;
+        color: var(--teal-dark);
+        font-size: 0.77rem;
+        font-weight: bold;
+        padding: 8px 12px;
+      }
+
+      .contact-panel {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+
+      .certifications-panel {
+        grid-column: 1 / -1;
+      }
+
+      .certifications-list {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .certification-item {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+      }
+
+      .certification-item:nth-last-child(-n + 2) {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .certification-item strong {
+        color: var(--ink);
+        display: block;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .certification-item span {
+        color: var(--coral);
+        display: block;
+        font-size: 0.88rem;
+        margin-bottom: 6px;
+      }
+
+      .certification-item small {
+        color: var(--muted);
+        display: block;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        font-size: 0.75rem;
+        margin-bottom: 8px;
+      }
+
+      .certification-item a,
+      .project-item a {
+        color: var(--teal);
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        font-size: 0.82rem;
+        font-weight: bold;
+      }
+
+      .contact-panel p {
+        margin: 0 auto 18px;
+        max-width: 560px;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+      }
+
+      .contact-links a {
+        color: var(--teal);
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.8rem;
+        padding: 25px 0 35px;
+        text-align: center;
+      }
+
+      @media (max-width: 700px) {
+        .header-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+          padding: 18px 0;
+        }
+
+        nav ul {
+          gap: 15px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 65px 0 80px;
+          text-align: center;
+        }
+
+        .intro {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .portrait-wrap {
+          grid-row: 1;
+        }
+
+        .portrait {
+          height: 215px;
+          width: 215px;
+        }
+
+        .content-grid {
+          grid-template-columns: 1fr;
+          padding-bottom: 60px;
+        }
+
+        .contact-panel {
+          grid-column: auto;
+        }
+
+        .certifications-panel {
+          grid-column: auto;
+        }
+
+        .certifications-list {
+          grid-template-columns: 1fr;
+        }
+
+        .certification-item:nth-last-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+          padding-bottom: 18px;
+        }
+
+        .certification-item:last-child {
+          border-bottom: 0;
+          padding-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#about"> Asmitha More</a>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="about" aria-labelledby="about-heading">
+        <div>
+          <p class="eyebrow">Hello, I am</p>
+          <h1 id="about-heading">Asmitha More</h1>
+          <p class="intro">
+            I am Asmitha, a front-end developer who enjoys turning ideas into
+            clear, useful, and welcoming digital experiences.
+          </p>
+          <a class="button" href="#contact">Let&apos;s connect</a>
+        </div>
+        <div class="portrait-wrap">
+          <img class="portrait" src="pp.jpeg" alt="Portrait of Asmitha More" />
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section
+          class="panel"
+          id="education"
+          aria-labelledby="education-heading"
+        >
+          <h2 id="education-heading">Education</h2>
+          <div class="education-item">
+            <strong>Bachelor of Computer Science and Engineering</strong>
+            <span>Malla Reddy (MR) Deemed to be University, 2029</span>
+            <p>
+              Focused on web technologies, user experience, and the foundations
+              of software development.
+            </p>
+          </div>
+          <div class="education-item">
+            <strong>Class XII</strong>
+            <span>The Aditya Birla Public School, Awarpur, 2025</span>
+            <p>Completed senior secondary education.</p>
+          </div>
+          <div class="education-item">
+            <strong>Class X</strong>
+            <span>The Aditya Birla Public School, Awarpur, 2023</span>
+            <p>Completed secondary education.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <ul class="tags" aria-label="Technical skills">
+            <li class="tag">HTML5</li>
+            <li class="tag">CSS3</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">WebRTC</li>
+            <li class="tag">Socket.io</li>
+            <li class="tag">AES-256 Encryption</li>
+            <li class="tag">Cloud Computing</li>
+            <li class="tag">Cybersecurity</li>
+            <li class="tag">Data Analysis</li>
+            <li class="tag">Git</li>
+          </ul>
+        </section>
+
+        <section
+          class="panel certifications-panel"
+          id="certifications"
+          aria-labelledby="certifications-heading"
+        >
+          <h2 id="certifications-heading">Certifications &amp; Badges</h2>
+          <div class="certifications-list">
+            <div class="certification-item">
+              <strong
+                >AWS Academy Graduate - Cloud Foundations - Training
+                Badge</strong
+              >
+              <span>Amazon Web Services (AWS) | Issued August 2026</span>
+              <small>Credential ID: 0654b277-1189-46b7-8fb7-acfb145b2a9f</small>
+              <a
+                href="https://www.credly.com/badges/0654b277-1189-46b7-8fb7-acfb145b2a9f/linked_in_profile"
+                target="_blank"
+                rel="noopener"
+                >Show credential</a
+              >
+            </div>
+            <div class="certification-item">
+              <strong
+                >AWS Academy Graduate - Cloud Security Foundations - Training
+                Badge</strong
+              >
+              <span>Amazon Web Services (AWS) | Issued August 2026</span>
+              <small>Credential ID: aab44434-99ea-4f40-be35-7f1194d38d23</small>
+              <a
+                href="https://www.credly.com/badges/aab44434-99ea-4f40-be35-7f1194d38d23/linked_in_profile"
+                target="_blank"
+                rel="noopener"
+                >Show credential</a
+              >
+            </div>
+            <div class="certification-item">
+              <strong>Google Cloud Computing Foundations Certificate</strong>
+              <span>Google | Issued April 2026</span>
+              <small>Credential ID: f10313aa-1107-4667-8b26-a1099febdf81</small>
+              <a
+                href="https://www.credly.com/badges/f10313aa-1107-4667-8b26-a1099febdf81/linked_in_profile"
+                target="_blank"
+                rel="noopener"
+                >Show credential</a
+              >
+            </div>
+            <div class="certification-item">
+              <strong>Deloitte Australia - Cyber Job Simulation</strong>
+              <span>Forage | Issued June 2025</span>
+              <small>Credential ID: WiceNa8ELLmtarbMj</small>
+              <a href="https://www.theforage.com" target="_blank" rel="noopener"
+                >View credential</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="panel projects-panel"
+          id="projects"
+          aria-labelledby="projects-heading"
+        >
+          <h2 id="projects-heading">Projects</h2>
+          <div class="project-item">
+            <strong>Real-Time Communication App</strong>
+            <p>
+              Full-stack video conferencing app with WebRTC, Socket.io,
+              encrypted chat, screen sharing, and file sharing.
+            </p>
+            <a
+              href="https://github.com/Asmitha32/Real-Time-Communication-App"
+              target="_blank"
+              rel="noopener"
+              >View on GitHub</a
+            >
+          </div>
+          <div class="project-item">
+            <strong>SocialMediaPlatform</strong>
+            <p>
+              A social media platform with short posts, reactions, and a
+              cyberpunk-inspired user experience.
+            </p>
+            <a
+              href="https://github.com/Asmitha32/SocialMediaPlatform"
+              target="_blank"
+              rel="noopener"
+              >View on GitHub</a
+            >
+          </div>
+          <div class="project-item">
+            <strong>TaskManager</strong>
+            <p>
+              Project management platform with Kanban boards, calendars,
+              deadlines, analytics, and team collaboration.
+            </p>
+            <a
+              href="https://github.com/Asmitha32/TaskManager"
+              target="_blank"
+              rel="noopener"
+              >View on GitHub</a
+            >
+          </div>
+          <div class="project-item">
+            <strong>Student Finance Manager</strong>
+            <p>
+              A web application for helping students organize and manage their
+              finances.
+            </p>
+            <a
+              href="https://github.com/Asmitha32/student_finance_manager"
+              target="_blank"
+              rel="noopener"
+              >View on GitHub</a
+            >
+          </div>
+        </section>
+
+        <section
+          class="panel contact-panel"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+          <h2 id="contact-heading">Contact</h2>
+          <p>
+            Have a project, question, or good idea? I would love to hear from
+            you.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:asmithamore946@gmail.com"
+              >asmithamore946@gmail.com</a
+            >
+            <a
+              href="https://www.linkedin.com/in/asmitha-m-342a15324?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <a
+              href="https://github.com/Asmitha32"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>&copy; 2026 Asmitha More. Built with HTML &amp; CSS.</p>
+    </footer>
+  </body>
+</html>
